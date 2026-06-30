@@ -1,0 +1,127 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile with points, badges, role, and reports count",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user"
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the user"
+        },
+        "role": {
+          "type": "string",
+          "description": "User role: citizen or official",
+          "enum": ["citizen", "official"]
+        },
+        "department": {
+          "type": "string",
+          "description": "Department name if user is an official"
+        },
+        "designation": {
+          "type": "string",
+          "description": "Designation name if user is an official"
+        },
+        "points": {
+          "type": "number",
+          "description": "Gamified score points earned by civic engagement"
+        },
+        "badges": {
+          "type": "array",
+          "description": "List of active badges unlocked by user"
+        },
+        "reportsCount": {
+          "type": "number",
+          "description": "Total number of reports submitted"
+        },
+        "createdAt": {
+          "type": "number",
+          "description": "Epoch timestamp of profile creation"
+        }
+      },
+      "required": ["id", "name", "points", "badges", "reportsCount", "createdAt"]
+    },
+    "Issue": {
+      "title": "Issue",
+      "description": "Detailed record of a civic issue report",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the issue"
+        },
+        "type": {
+          "type": "string",
+          "description": "Category of the civic complaint"
+        },
+        "description": {
+          "type": "string",
+          "description": "Human-entered text describing the hazard"
+        },
+        "severity": {
+          "type": "number",
+          "description": "Criticality rating between 1 and 10"
+        },
+        "latitude": {
+          "type": "number",
+          "description": "Latitude coordinate"
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Longitude coordinate"
+        },
+        "address": {
+          "type": "string",
+          "description": "Decoded human-friendly location address"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Reported", "Validated", "Assigned", "In Progress", "Resolved"]
+        },
+        "assignedDepartment": {
+          "type": "string",
+          "description": "Responsible government municipal wing"
+        },
+        "reporterId": {
+          "type": "string",
+          "description": "UID of the citizen reporter"
+        },
+        "reporterName": {
+          "type": "string",
+          "description": "Display name of the citizen reporter"
+        },
+        "createdAt": {
+          "type": "number",
+          "description": "Epoch timestamp of report creation"
+        },
+        "updatedAt": {
+          "type": "number",
+          "description": "Epoch timestamp of the last status update"
+        },
+        "upvotesCount": {
+          "type": "number",
+          "description": "Number of upvotes to assess popular impact"
+        },
+        "upvotedBy": {
+          "type": "array",
+          "description": "List of user IDs who upvoted"
+        }
+      },
+      "required": ["id", "type", "description", "severity", "latitude", "longitude", "address", "status", "assignedDepartment", "reporterId", "reporterName", "createdAt", "updatedAt", "upvotesCount", "upvotedBy"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Citizen and official user accounts"
+    },
+    "issues/{issueId}": {
+      "schema": "Issue",
+      "description": "Database of reported civic issues and actions"
+    }
+  }
+}

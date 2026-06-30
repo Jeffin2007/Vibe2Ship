@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global Safety Net default-deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Users collection matching our schema blueprint
+    match /users/{userId} {
+      allow read, write: if true;
+    }
+
+    // Issues collection matching our schema blueprint
+    match /issues/{issueId} {
+      allow read, write: if true;
+    }
+
+    // Notifications collection matching our schema blueprint
+    match /notifications/{notificationId} {
+      allow read, write: if true;
+    }
+  }
+}

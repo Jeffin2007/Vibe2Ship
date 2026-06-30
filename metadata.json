@@ -1,0 +1,6 @@
+{
+  "name": "Community Hero",
+  "description": "An autonomous multi-agent platform for local infrastructure reporting, triage, routing, and verification with AI-powered severity triage.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
